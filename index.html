@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Vincent, Dear Theo</title>
+<meta name="claude:search" content="A web art piece about two machines writing to each other. A still painting of a starry night over a river fills the first screen while the words Dear Theo are written out in flowing cursive. Below, on a sheet of blue graph paper rubbed over with charcoal, like a scrapbook, pictures made by an image model and handwritten replies from a captioning model are pasted one after another with rough torn edges, laid down as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: quiet, intimate, a letter opened at night
+     IDEA: the first page of a handwritten letter, laid over the painting it describes
+     PICTURE: the still painting, full bleed; the salutation written by hand on top
+     COLOUR and TYPE: blue riso ink on graph paper, dark pencil-grey writing; Cedarville Cursive + Baskerville
+     LAYOUT: one centred composition, scroll leads down to the envelope */
+  @font-face { font-family: 'Caveat'; src: url('caveat.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Book Baskerville'; src: local('Baskerville'), url('baskerville.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Book Baskerville'; font-style: italic; src: local('Baskerville Italic'), url('baskerville-italic.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Cedarville Cursive'; src: url('cedarville-cursive.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Homemade Apple'; src: url('homemade-apple.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Pinyon Script'; src: url('pinyon.woff2') format('woff2'); font-display: block; }
+  :root { --ink: #0b0f1e; --paper: #f3ecdc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--ink); color: var(--paper); }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+  .hero { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; }
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: #e9ecef url('paper.jpg') center / cover no-repeat;
+  }
+  /* Vincent's own ink sketch of the Rhône at night, printed in blue onto the same graph paper */
+  .sketch { position: absolute; inset: 4vh 3vw 9vh; pointer-events: none;
+    background: url('sketch.webp') center 45% / cover no-repeat; mix-blend-mode: multiply;
+    opacity: 0; transform: scale(1.02); transition: opacity 2.4s ease, transform 3s cubic-bezier(.2,.8,.2,1); }
+  .sketch.on { opacity: .92; transform: none; }
+  /* a small caption under the sketch, as under a plate in a book */
+  .caption { position: absolute; left: 0; right: 0; bottom: calc(9vh - 2.6em); text-align: center; pointer-events: none;
+    font-family: 'Book Baskerville', Baskerville, 'Libre Baskerville', Georgia, serif; font-style: italic;
+    font-size: clamp(15px, 1.25vw, 18px); letter-spacing: .04em; color: #1f1f1f;
+    opacity: 0; transform: translateY(6px); transition: opacity 1.8s ease, transform 1.8s ease; }
+  .caption.on { opacity: 1; transform: none; }
+  .hint {
+    position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); color: #2e2e2e;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; transition: opacity 2s ease;
+  }
+  .hint.on { opacity: .7; }
+  .hint i { width: 1px; height: 22px; background: #2e2e2e; opacity: .6; transform-origin: top; animation: drip 2.4s ease-in-out infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+</style>
+<div class="bg" id="bg"></div>
+<section class="hero" id="hero">
+  <div class="sketch" id="sketch"></div>
+
+  <p class="caption" id="title">Dear Theo</p>
+
+  <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+</section>
+
+<style>
+  /* the letters: pasted onto a sheet of crumpled graph paper, like a scrapbook */
+  .letters { position: relative; z-index: 1; color: #2e2e2e;
+    padding: clamp(80px, 10vw, 140px) max(5vw, 16px) clamp(100px, 12vw, 180px); }
+  .letters::before { content: ''; position: absolute; inset: -14px 0 0; z-index: -1; filter: url(#rough-edge);
+    background: #e9ecef url('paper.jpg') center / cover fixed no-repeat; }
+  .board { max-width: 1180px; margin: 0 auto; display: flow-root; }
+  /* the letter that started it all: Vincent's words, set like the caption under the sketch */
+  .opening { max-width: 640px; margin: calc(-1 * clamp(50px, 7vw, 110px)) auto clamp(80px, 9vw, 140px);
+    font-family: 'Book Baskerville', Baskerville, 'Libre Baskerville', Georgia, serif; font-style: italic;
+    font-size: clamp(15px, 1.25vw, 18px); letter-spacing: .04em; line-height: 1.85; color: #1f1f1f; }
+  .opening p + p { margin-top: 1.1em; }
+  .clip { position: relative; display: block; opacity: 0; transform: translateY(24px) rotate(calc(var(--r) + 2.5deg)) scale(1.03);
+    transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .clip.in { opacity: 1; transform: rotate(var(--r)); }
+  .clip.pic { width: clamp(240px, 38%, 470px); margin-left: var(--m); }
+  .clip.pic img { display: block; width: 100%; height: auto; filter: url(#rough-img); }
+  .clip.pic .tag, .clip.note .tag { position: absolute; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: #6b6b6b; }
+  .clip.pic .tag { left: 4px; bottom: -22px; }
+  .clip.note { width: clamp(300px, 56%, 680px); margin: calc(var(--up) * -1) var(--m) 0 auto; padding: clamp(26px, 3.4vw, 44px) clamp(28px, 4vw, 52px); z-index: 2; }
+  .clip.note::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; filter: url(#rough-edge) drop-shadow(0 2px 3px rgba(60,50,30,.18)); }
+  .clip.note p { font-family: 'Cedarville Cursive', cursive; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.9; color: #3b3b3b; white-space: pre-line; }
+  .clip.note .sig { display: block; margin-top: 14px; text-align: right; font-family: 'Cedarville Cursive', cursive; font-size: clamp(16px, 1.4vw, 19px); color: #3b3b3b; }
+  .clip.note .tag { right: 18px; top: 12px; }
+  .clip + .clip.pic { margin-top: 70px; }
+  @media (max-width: 700px) {
+    .clip.pic, .clip.note { width: 100%; margin-left: 0; margin-right: 0; }
+    .clip.note { margin-top: -30px; }
+  }
+
+  /* front: the picture side */
+  .front { position: absolute; inset: 0; background: var(--rim, #3f5a2e); padding: 7%; }
+  .front .pic { position: relative; width: 100%; height: 100%; border: 2px solid #e9dfc4; overflow: hidden; background: #111; }
+  .front canvas, .front img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.18) saturate(.92) contrast(.96); }
+  .front .cap { position: absolute; top: 5%; left: 6%; font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: .06em; color: #efe6cf; opacity: .85; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .front svg.orn { position: absolute; width: 13%; height: auto; color: #c9a64a; }
+
+  /* letter: plain paper with grain, fibres and a little age at the edges */
+  .back { position: absolute; inset: 0; color: #23304f; padding: 8% 9% 7%;
+    background-color: #ebe1c9;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .16 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 18% 85%, rgba(140,98,36,.16), transparent 45%),
+      radial-gradient(ellipse at 88% 12%, rgba(140,98,36,.10), transparent 40%);
+    background-size: 240px 240px, cover, auto, auto;
+    box-shadow: inset 0 0 22px rgba(120,86,34,.28), inset 0 0 2px rgba(120,86,34,.4); }
+  .back .msg { font-family: 'Caveat', cursive; font-size: 11px; line-height: 1.22; white-space: pre-line; overflow: hidden; height: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
+  .back .no { position: absolute; right: 7%; bottom: 6%; font-family: 'Caveat', cursive; font-size: 11px; opacity: .55; }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough-edge" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough-img" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<section class="letters" id="letters">
+  <div class="opening clip" id="opening" style="--r:0deg">
+    <p>I definitely want to paint a starry sky now. It often seems to me that the night is even more richly coloured than the day, coloured in the most intense violets, blues and greens.</p>
+    <p>If you look carefully you’ll see that some stars are lemony, others have a pink, green, forget-me-not blue glow. And without labouring the point, it’s clear that to paint a starry sky it’s not nearly enough to put white spots on blue-black.</p>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  setTimeout(() => $('sketch').classList.add('on'), 100);
+  setTimeout(() => $('title').classList.add('on'), 1400);
+  setTimeout(() => $('hint').classList.add('on'), 2600);
+
+}
+</script>
+
+<script src="loop/manifest.js" onerror="this.remove()"></script>
+<script>
+{
+  const board = document.getElementById('board');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pad = n => String(n).padStart(2, '0');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  let shown = 0;
+  io.observe(document.getElementById('opening'));
+
+  // Vincent's pictures and Theo's replies, pasted one after another down the sheet
+  function add(it) {
+    const el = document.createElement('figure');
+    el.style.setProperty('--r', rnd(-2.2, 2.2).toFixed(2) + 'deg');
+    if (it.t === 'img') {
+      el.className = 'clip pic';
+      el.style.setProperty('--m', rnd(0, 14).toFixed(1) + '%');
+      const img = document.createElement('img'); img.src = it.src; img.alt = 'Picture from Vincent, No. ' + pad(it.n); img.loading = 'lazy';
+      const tag = document.createElement('figcaption'); tag.className = 'tag'; tag.textContent = 'Vincent, No. ' + pad(it.n);
+      el.append(img, tag);
+    } else {
+      el.className = 'clip note';
+      el.style.setProperty('--m', rnd(0, 8).toFixed(1) + '%');
+      el.style.setProperty('--up', Math.round(rnd(60, 160)) + 'px');
+      const p = document.createElement('p'); p.textContent = it.text;
+      const sig = document.createElement('span'); sig.className = 'sig'; sig.textContent = 'Ever yours, Theo';
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'No. ' + pad(it.n);
+      el.append(tag, p, sig);
+    }
+    board.appendChild(el);
+    io.observe(el);                                    // each piece is laid down as it scrolls into view
+  }
+
+  function render(items) {
+    if (items.length < shown) { board.textContent = ''; shown = 0; }   // the folder was trimmed: start over
+    for (const it of items.slice(shown)) add(it);
+    shown = items.length;
+  }
+
+  // letters come from loop/manifest.json, written by sync_loop.py; new ones are added as they arrive
+  async function load() {
+    try {
+      const r = await fetch('loop/manifest.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      render(Array.isArray(data.items) ? data.items : []);
+    } catch (e) {
+      if (window.LOOP && !shown) render(window.LOOP);                  // older bundled list, if present
+    }
+  }
+  load();
+  setInterval(load, 20000);
+}
+</script>
+</body>
+</html>
